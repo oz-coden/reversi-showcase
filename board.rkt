@@ -5,8 +5,12 @@
 (define (opposite p)
   (if (eq? p 'black) 'white 'black))
 
+(define (in-bounds? r c)
+  (and (exact-integer? r) (exact-integer? c)
+       (<= 0 r (sub1 board-size)) (<= 0 c (sub1 board-size))))
+
 (define (ref b r c)
-  (if (and (<= 0 r (sub1 board-size)) (<= 0 c (sub1 board-size)))
+  (if (in-bounds? r c)
       (vector-ref (vector-ref b r) c)
       'empty))
 
@@ -19,14 +23,14 @@
     (1 . -1)  (1 . 0)  (1 . 1)))
 
 (define (get-flippable b r c p)
-  (if (not (eq? (ref b r c) 'empty))
+  (if (or (not (in-bounds? r c)) (not (eq? (ref b r c) 'empty)))
       '()
       (let ([opp (opposite p)])
         (foldl (lambda (dir acc-all)
                  (let loop ([cr (+ r (car dir))]
                             [cc (+ c (cdr dir))]
                             [acc-dir '()])
-                   (if (and (<= 0 cr (sub1 board-size)) (<= 0 cc (sub1 board-size)))
+                   (if (in-bounds? cr cc)
                        (let ([target (ref b cr cc)])
                          (cond
                            [(eq? target opp)
@@ -58,6 +62,7 @@
         count)))
 
 (provide board-size
+         in-bounds?
          opposite
          ref
          set-piece!

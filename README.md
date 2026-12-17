@@ -23,7 +23,13 @@ For two players only.
 
 ## Installation
 
-Build This Project or Download from Releases.
+Install Racket with GUI support, then run `racket reversi-game.rkt`, or use an existing build from Releases.
+
+- `board.rkt`: board queries and directional capture rules.
+- `game.rkt`: headless game state, moves, passes, and results.
+- `reversi-game.rkt`: desktop UI and entry point.
+
+Run the rule tests with `raco test game.rkt`. Run the GUI smoke test with `raco test gui-smoke-test.rkt` on a desktop, or prefix it with `xvfb-run -a` on headless Linux.
 
 ## LICENSE
 
@@ -54,7 +60,9 @@ Racket言語で作成された、シンプルなリバーシゲームです。
 
 ## 導入方法
 
-このプロジェクトをビルドするか、Releasesからダウンロードしてください。
+GUI対応のRacketで `racket reversi-game.rkt` を実行するか、Releasesの既存ビルドを利用してください。
+
+盤面ルールは `board.rkt`、対局進行は `game.rkt`、表示と入力は `reversi-game.rkt` に分かれています。ルールのテストは `raco test game.rkt`、GUIの確認はデスクトップ上で `raco test gui-smoke-test.rkt` を実行してください。
 
 ## 設定
 
