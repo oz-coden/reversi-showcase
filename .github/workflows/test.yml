@@ -1,0 +1,23 @@
+name: Racket tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install Racket and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y racket xvfb xauth libgtk-3-0t64
+          racket --version
+      - name: Run rule tests
+        run: raco test game.rkt
+      - name: Run GUI smoke test
+        run: xvfb-run -a raco test gui-smoke-test.rkt

@@ -68,6 +68,20 @@
   (check-equal? (game-ref initial 3 3) 'white)
   (check-false (game-winner next))
 
+  ;; From the standard opening, Black's third ply flips west and southwest.
+  (define before-multi (play-move next 2 4))
+  (check-equal? (game-ref before-multi 2 4) 'white)
+  (check-equal? (game-ref before-multi 3 4) 'white)
+  (define after-multi (play-move before-multi 2 5))
+  (check-equal? (game-ref after-multi 2 5) 'black)
+  (check-equal? (game-ref after-multi 2 4) 'black)
+  (check-equal? (game-ref after-multi 3 4) 'black)
+  (check-equal? (game-count after-multi 'black) 6)
+  (check-equal? (game-count after-multi 'white) 1)
+  (check-equal? (game-ref before-multi 2 5) 'empty)
+  (check-equal? (game-ref before-multi 2 4) 'white)
+  (check-equal? (game-ref before-multi 3 4) 'white)
+
   ;; Three empty edge squares: (0,0) captures (0,1) and White must pass.
   ;; Black can then capture (2,1) at (2,0); both sides are stuck at (7,7).
   (define b (build-vector 8 (lambda (_) (make-vector 8 'black))))
