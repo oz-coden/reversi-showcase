@@ -1,73 +1,52 @@
 # Sample Reversi Racket
 
-Japanese section is [available](#目次) in below this section.
+[日本語](#日本語)
 
-## Table of Contents
+A local two-player Reversi game built with Racket's GUI toolkit. Black plays first.
+Left-click a highlighted square to place a disc. The game displays the score,
+skips a player who has no legal moves and ends when neither player can move,
+even if some squares are empty. Dismissing the result starts another game.
 
-1. [Summary](#summary)
-2. [Features](#features)
-3. [Installation](#installation)
-4. [LICENSE](#license)
+## Run
 
-## Summary
+Install Racket with GUI support and run `racket reversi-game.rkt` from the project directory.
+[Releases](https://github.com/oz-coden/sample-reversi-racket/releases) contain previously published builds.
 
-A Simple Reversi Game made by Racket Language.  
-For two players only.  
+## Code and tests
 
-## Features
+- `board.rkt` owns the board representation, move validation and captures.
+- `game.rkt` resolves turns, passes and results. A legal move returns a new game, leaving the previous one intact. An illegal move returns `#f`.
+- `board-canvas.rkt` draws the board and maps clicks to squares.
+- `reversi-game.rkt` creates a game per window and handles labels, dialogs and restart.
 
-1. Automatically highlights where pieces can be placed.  
-2. Automatically skips turns when no pieces can be placed.  
-3. Automatic win/loss determination.  
-4. Real-time display of the current turn and the number of stones for both players.
+Run `raco test game.rkt` without a display. Run `raco test gui-smoke-test.rkt` on a desktop
+or `xvfb-run -a raco test gui-smoke-test.rkt` on headless Linux. The GUI test sends mouse
+events to the canvas and records notifications in place of blocking dialogs.
 
-## Installation
+## 日本語
 
-Install Racket with GUI support, then run `racket reversi-game.rkt`, or use an existing build from Releases.
+RacketのGUIを使った、1台のPCで2人が対戦するリバーシです。
+黒が先手で、ハイライトされたマスを左クリックして石を置きます。
+手番と石数は常に表示され、打てる場所がないと自動でパスします。
+空きマスがあっても両者が打てなくなれば終局し、結果を閉じると次の対局が始まります。
 
-- `board.rkt`: board queries and directional capture rules.
-- `game.rkt`: headless game state, moves, passes, and results.
-- `reversi-game.rkt`: desktop UI and entry point.
+### 起動
 
-Run the rule tests with `raco test game.rkt`. Run the GUI smoke test with `raco test gui-smoke-test.rkt` on a desktop, or prefix it with `xvfb-run -a` on headless Linux.
+GUI対応のRacketをインストールし、プロジェクトのディレクトリで
+`racket reversi-game.rkt` を実行します。公開済みのビルドは
+[Releases](https://github.com/oz-coden/sample-reversi-racket/releases) から取得できます。
 
-## LICENSE
+### 構成とテスト
 
-This project is released under the MIT License.
+- `board.rkt` が盤面の表現、合法手の判定、石の反転を担当します。
+- `game.rkt` が手番、パス、勝敗を判定します。合法手なら元の状態を保ったまま新しい対局状態を返し、不正な着手には `#f` を返します。
+- `board-canvas.rkt` が盤面を描画し、クリック位置をマスの座標に変換します。
+- `reversi-game.rkt` がウィンドウごとに対局を管理し、手番と石数の表示、通知、再開を行います。
 
----
+ルールは画面なしで `raco test game.rkt`、GUIはデスクトップで `raco test gui-smoke-test.rkt` を実行して確認できます。
+画面のないLinuxでは `xvfb-run -a raco test gui-smoke-test.rkt` を使います。
+GUIテストでは盤面にマウスイベントを送り、ダイアログに渡される内容とその時点の表示を検証します。
 
-# Sample Reversi Racket
+## License / ライセンス
 
-## 目次
-
-1. [概要](#概要)
-2. [機能](#機能)
-3. [導入方法](#導入方法)
-4. [ライセンス](#ライセンス)
-
-## 概要
-
-Racket言語で作成された、シンプルなリバーシゲームです。  
-二人での対戦にのみ対応しています。
-
-## 機能
-
-1. 石を置けるマスの自動ハイライト表示機能  
-2. どこにも石を置けない場合の自動パス（ターンスキップ）機能  
-3. ゲーム終了時の自動勝敗判定機能  
-4. 現在のターンと両者の石の数のリアルタイム表示機能  
-
-## 導入方法
-
-GUI対応のRacketで `racket reversi-game.rkt` を実行するか、Releasesの既存ビルドを利用してください。
-
-盤面ルールは `board.rkt`、対局進行は `game.rkt`、表示と入力は `reversi-game.rkt` に分かれています。ルールのテストは `raco test game.rkt`、GUIの確認はデスクトップ上で `raco test gui-smoke-test.rkt` を実行してください。
-
-## 設定
-
-特に必要な初期設定などはありません。そのまま実行して遊ぶことができます。
-
-## ライセンス
-
-This project is released under the MIT License.
+[MIT](LICENSE)
