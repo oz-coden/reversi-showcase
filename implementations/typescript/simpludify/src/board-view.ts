@@ -1,23 +1,20 @@
-import { Game as Engine, PointerDown, TileGeometry } from "@simpludify/web";
-import { Grid } from "@simpludify/grid";
+import { Game as Engine, Grid, GridView, PointerDown, TileGeometry } from "@simpludify/web";
 import { size } from "./board.ts";
 import { createCell } from "./cell-view.ts";
 import type { Game } from "./game.ts";
 
 export async function createBoard(parent: HTMLElement, move: (x: number, y: number) => void) {
+  const engine = new Engine({parent, renderMode: "on-demand", resolution: {width: size * 80, height: size * 80}});
   const tiles = TileGeometry.square({width: 80});
-  const engine = new Engine({parent, resolution: {width: 640, height: 640}});
-  const cells = Grid.generate(size, size, (x, y) => {
-    const center = tiles.center(x, y);
-    return createCell(engine, center.x, center.y);
-  });
+  // Keep the display slots across restarts. Each new game owns a new board.
+  const cells = new GridView(new Grid(size, size, null), tiles, ({x, y}) => createCell(engine, x, y));
   engine.pointer.events.on(PointerDown, event => {
     if (!event.inside || event.button !== 0) return;
-    const {x, y} = tiles.worldToTile(event.world.x, event.world.y);
-    move(x, y);
+    const tile = cells.pick(event.world);
+    if (tile) move(tile.x, tile.y);
   });
   await engine.run();
   return (game: Game) => {
-    cells.forEach((draw, x, y) => draw(game.board.at(x, y)!, game.legal(x, y)));
+    cells.refresh((draw, _, x, y) => draw(game.board.at(x, y)!, game.legal(x, y)));
   };
 }

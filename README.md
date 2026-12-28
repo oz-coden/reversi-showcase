@@ -1,8 +1,8 @@
 # Reversi Showcase
 
-同じリバーシを複数の言語と GUI で実装したサンプル集です。黒が先手で、光っているマスを左クリックして対局します。1台のPCで2人で遊べます。
+同じリバーシを複数の言語と GUI で実装したサンプル集です。1台の端末で2人で遊べます。黒が先手です。合法手のマスを左クリックするか、Web 版ではタップして着手します。
 
-Compare the same two-player board game across languages and GUI frameworks. Black moves first. Left-click a highlighted square to play.
+Compare the same two-player board game across languages and GUI frameworks. Black moves first. Left-click a highlighted square or tap it in the web examples.
 
 | 実装 / Implementation | 起動 / Run from the implementation directory |
 | --- | --- |
@@ -11,7 +11,7 @@ Compare the same two-player board game across languages and GUI frameworks. Blac
 | [TypeScript · Canvas 2D](implementations/typescript/vanilla/) | `npm ci` → `npm start` |
 | [TypeScript · Simpludify](implementations/typescript/simpludify/) | `npm ci` → `npm start` |
 
-[TypeScript 版の比較 / Compare code and bundle sizes](implementations/typescript/)
+[4実装のコード量と動作環境 / Compare all four implementations](COMPARISON.md) · [Web 版の描画と配布サイズ / Web rendering and bundle sizes](implementations/typescript/)
 
 ## コードを見比べる / Compare the code
 

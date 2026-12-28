@@ -1,19 +1,9 @@
-import { Actor, Game, Renderable, Shape, Transform } from "@simpludify/web";
+import { Box, Circle, type Game } from "@simpludify/web";
 import type { Cell } from "./cell.ts";
 
 export function createCell(engine: Game, x: number, y: number) {
-  function layer(shape: Shape, width: number, color: number, zIndex: number) {
-    const actor = new Actor();
-    actor.add(new Transform({x, y}));
-    const view = actor.add(new Renderable({
-      source: {kind: "shape", shape}, width, height: width, color, zIndex
-    }));
-    engine.add(actor);
-    return view;
-  }
-  layer(Shape.Box, 78, 0x288269, 0);
-  const disc = layer(Shape.Circle, 62, 0x112224, 1);
-  disc.visible = false;
+  engine.add(Box({x, y, width: 78, height: 78, color: 0x288269}));
+  const disc = engine.add(Circle({x, y, radius: 31, zIndex: 1, visible: false})).visual;
   return (cell: Cell, hint: boolean) => {
     disc.visible = !!cell || hint;
     disc.width = disc.height = cell ? 62 : 14;
