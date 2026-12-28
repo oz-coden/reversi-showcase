@@ -1,4 +1,4 @@
-package com.github.oz_coden.reversi_game_sample;
+package com.oz_coden.reversi_game_sample;
 
 /** Owns the board, turn resolution and scoring for one local two-player game. */
 final class Game {

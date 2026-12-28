@@ -1,4 +1,4 @@
-package com.github.oz_coden.reversi_game_sample;
+package com.oz_coden.reversi_game_sample;
 
 import javax.swing.*;
 

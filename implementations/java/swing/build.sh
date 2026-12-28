@@ -5,9 +5,9 @@ cd "$(dirname "$0")"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-package=com.github.oz_coden.reversi_game_sample
+package=com.oz_coden.reversi_game_sample
 artifact=JavaSimpleReversi.jar
-javac -encoding UTF-8 -Xlint:all -Werror -d "$work/classes" src/com/github/oz_coden/reversi_game_sample/*.java
+javac -encoding UTF-8 -Xlint:all -Werror -d "$work/classes" src/com/oz_coden/reversi_game_sample/*.java
 jar --create --file "$work/$artifact" --manifest src/META-INF/MANIFEST.MF -C "$work/classes" .
 
 # Exercise the packaged application, keeping test classes outside the JAR.
