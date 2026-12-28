@@ -1,0 +1,14 @@
+{
+  "name": "reversi-vanilla",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --test test/*.mjs",
+    "start": "node build.mjs --serve"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3"
+  }
+}
