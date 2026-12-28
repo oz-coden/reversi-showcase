@@ -1,52 +1,28 @@
-# Sample Reversi Racket
+# Reversi Showcase
 
-[日本語](#日本語)
+同じリバーシを複数の言語と GUI で実装したサンプル集です。黒が先手で、光っているマスを左クリックして対局します。1台のPCで2人で遊べます。
 
-A local two-player Reversi game built with Racket's GUI toolkit. Black plays first.
-Left-click a highlighted square to place a disc. The game displays the score,
-skips a player who has no legal moves and ends when neither player can move,
-even if some squares are empty. Dismissing the result starts another game.
+Compare the same two-player board game across languages and GUI frameworks. Black moves first. Left-click a highlighted square to play.
 
-## Run
+| 実装 / Implementation | 起動 / Run from the implementation directory |
+| --- | --- |
+| [Racket · GUI](implementations/racket/gui/) | `racket main.rkt` |
+| [Java · Swing](implementations/java/swing/) | `bash build.sh` → `java -jar JavaSimpleReversi.jar` |
 
-Install Racket with GUI support and run `racket reversi-game.rkt` from the project directory.
-[Releases](https://github.com/oz-coden/sample-reversi-racket/releases) contain previously published builds.
+## コードを見比べる / Compare the code
 
-## Code and tests
+石を裏返す処理は Board、パスの判定は Game にあります。描画では Racket が1枚のキャンバスにマスを描き、Java が64個の Swing 部品を並べます。
 
-- `board.rkt` owns the board representation, move validation and captures.
-- `game.rkt` resolves turns, passes and results. A legal move returns a new game, leaving the previous one intact. An illegal move returns `#f`.
-- `board-canvas.rkt` draws the board and maps clicks to squares.
-- `reversi-game.rkt` creates a game per window and handles labels, dialogs and restart.
+Start with Board for captures or Game for passes. Racket paints cells on a single canvas. Java arranges 64 Swing components.
 
-Run `raco test game.rkt` without a display. Run `raco test gui-smoke-test.rkt` on a desktop
-or `xvfb-run -a raco test gui-smoke-test.rkt` on headless Linux. The GUI test sends mouse
-events to the canvas and records notifications in place of blocking dialogs.
+| 責務 / Role | Racket | Java |
+| --- | --- | --- |
+| マスの状態 / Cell state | [cell.rkt](implementations/racket/gui/cell.rkt) | [Cell.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/Cell.java) |
+| 合法手と反転 / Legal moves and captures | [board.rkt](implementations/racket/gui/board.rkt) | [Board.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/Board.java) |
+| 手番・パス・勝敗 / Turns, passes and outcome | [game.rkt](implementations/racket/gui/game.rkt) | [Game.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/Game.java) |
+| 1マスの描画 / Cell rendering | [cell-view.rkt](implementations/racket/gui/cell-view.rkt) | [CellView.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/CellView.java) |
+| 盤面表示と入力 / Board layout and input | [board-view.rkt](implementations/racket/gui/board-view.rkt) | [BoardView.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/BoardView.java) |
+| 対局画面と通知 / Status and notifications | [game-view.rkt](implementations/racket/gui/game-view.rkt) | [GameView.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/GameView.java) |
+| 起動 / Entry point | [main.rkt](implementations/racket/gui/main.rkt) | [Main.java](implementations/java/swing/src/com/github/oz_coden/reversi_game_sample/Main.java) |
 
-## 日本語
-
-RacketのGUIを使った、1台のPCで2人が対戦するリバーシです。
-黒が先手で、ハイライトされたマスを左クリックして石を置きます。
-手番と石数は常に表示され、打てる場所がないと自動でパスします。
-空きマスがあっても両者が打てなくなれば終局し、結果を閉じると次の対局が始まります。
-
-### 起動
-
-GUI対応のRacketをインストールし、プロジェクトのディレクトリで
-`racket reversi-game.rkt` を実行します。公開済みのビルドは
-[Releases](https://github.com/oz-coden/sample-reversi-racket/releases) から取得できます。
-
-### 構成とテスト
-
-- `board.rkt` が盤面の表現、合法手の判定、石の反転を担当します。
-- `game.rkt` が手番、パス、勝敗を判定します。合法手なら元の状態を保ったまま新しい対局状態を返し、不正な着手には `#f` を返します。
-- `board-canvas.rkt` が盤面を描画し、クリック位置をマスの座標に変換します。
-- `reversi-game.rkt` がウィンドウごとに対局を管理し、手番と石数の表示、通知、再開を行います。
-
-ルールは画面なしで `raco test game.rkt`、GUIはデスクトップで `raco test gui-smoke-test.rkt` を実行して確認できます。
-画面のないLinuxでは `xvfb-run -a raco test gui-smoke-test.rkt` を使います。
-GUIテストでは盤面にマウスイベントを送り、ダイアログに渡される内容とその時点の表示を検証します。
-
-## License / ライセンス
-
-[MIT](LICENSE)
+[共通仕様 / Specification](SPEC.md) · [共通棋譜 / Test games](test-cases/) · [MIT](LICENSE)

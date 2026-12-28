@@ -1,19 +1,11 @@
 #lang racket/base
 
-(require racket/vector)
+(require racket/vector "cell.rkt")
 
 (provide board-size new-board in-bounds? opposite ref set-piece!
          get-flippable has-valid-move? count-pieces board-after-move)
 
 (define board-size 8)
-
-(define (player? p) (or (eq? p 'black) (eq? p 'white)))
-
-(define (opposite p)
-  (case p
-    [(black) 'white]
-    [(white) 'black]
-    [else (raise-argument-error 'opposite "(or/c 'black 'white)" p)]))
 
 (define (in-bounds? r c)
   (and (exact-integer? r) (exact-integer? c)
@@ -25,7 +17,7 @@
       'empty))
 
 (define (set-piece! b r c p)
-  (unless (or (eq? p 'empty) (player? p))
+  (unless (cell? p)
     (raise-argument-error 'set-piece! "(or/c 'empty 'black 'white)" p))
   (vector-set! (vector-ref b r) c p))
 

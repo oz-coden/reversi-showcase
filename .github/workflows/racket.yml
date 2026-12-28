@@ -2,6 +2,11 @@ name: Racket tests
 
 on:
   pull_request:
+  push:
+
+defaults:
+  run:
+    working-directory: implementations/racket/gui
 
 permissions:
   contents: read

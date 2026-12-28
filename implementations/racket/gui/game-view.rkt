@@ -1,8 +1,7 @@
 #lang racket/gui
 
-(require "game.rkt" "board-canvas.rkt")
+(require "game.rkt" "board-view.rkt")
 (provide start-reversi)
-(module+ main (void (start-reversi)))
 
 (define custom-font (make-object font% 12 'swiss 'normal 'bold))
 
@@ -62,6 +61,6 @@
                  frame)])))
 
   (define canvas
-    (new board-canvas% [parent frame] [current-game (lambda () state)] [on-square try-move!]))
+    (new board-view% [parent frame] [current-game (lambda () state)] [on-square try-move!]))
   (send frame show #t)
   frame)

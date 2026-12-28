@@ -1,7 +1,7 @@
 #lang racket/gui
 
 (module+ test
-  (require rackunit "reversi-game.rkt" "board-canvas.rkt" "game.rkt" "test-games.rkt")
+  (require rackunit "game-view.rkt" "board-view.rkt" "game.rkt" "test-games.rkt")
 
   (define (labels frame)
     (define status (car (send frame get-children)))
@@ -14,7 +14,7 @@
     (set! notifications (cons (list title message (labels frame)) notifications)))
 
   (define frame (start-reversi #:notify notify))
-  (define canvas (findf (lambda (item) (is-a? item board-canvas%)) (send frame get-children)))
+  (define canvas (findf (lambda (item) (is-a? item board-view%)) (send frame get-children)))
   (define (click x y [button 'left-down])
     (send canvas on-event (new mouse-event% [event-type button] [x x] [y y])))
   (define (center n) (floor (* (+ n 1/2) (/ board-pixels board-size))))
