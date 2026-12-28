@@ -15,7 +15,7 @@ export class Board {
   }
 
   at(x: number, y: number) {
-    return this.grid.inBounds(x, y) ? this.grid.get(x, y) : undefined;
+    return this.grid.tryGet(x, y);
   }
 
   private set(x: number, y: number, value: Cell) {
@@ -50,10 +50,7 @@ export class Board {
   }
 
   hasMove(player: Player) {
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) if (this.captures(x, y, player).length) return true;
-    }
-    return false;
+    return this.grid.some((_, x, y) => this.captures(x, y, player).length > 0);
   }
 
   score() {

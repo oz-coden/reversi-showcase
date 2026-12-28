@@ -11,13 +11,13 @@ Follow the opening move c4 through BoardView, Game and Board in the [source map]
 | [Racket GUI](implementations/racket/gui/) | 99 | 103 | — | 202 | 6,483 | 141 |
 | [Java Swing](implementations/java/swing/) | 148 | 159 | — | 307 | 8,223 | 267 |
 | [TypeScript · Canvas 2D](implementations/typescript/vanilla/) | 78 | 72 | 35 | 185 | 5,941 | 29 |
-| [TypeScript · Simpludify Web 0.9.0](implementations/typescript/simpludify/) | 82 | 68 | 36 | 186 | 6,228 | 29 |
+| [TypeScript · Simpludify Web 0.10.0](implementations/typescript/simpludify/) | 79 | 68 | 36 | 183 | 6,158 | 29 |
 
 ¹ Cell + Board + Game　² CellView + BoardView + GameView + Main
 
-Web 版はどちらも TypeScript が **150 行**。Simpludify は表示・起動が 4 行短く、盤面データを扱う Board が 4 行長くなりました。HTML と埋め込み CSS を足すと差は 1 行です。一方、配布するファイルの合計は gzip 後で **2,449 B 対 252,596 B** です。[ファイル別の内訳と 0.8.0 からの変化](implementations/typescript/) も参照してください。
+TypeScript は Canvas 版が **150 行**、Simpludify 版が **147 行** です。Simpludify 版は表示・起動が 4 行短く、Board が 1 行長くなりました。HTML と埋め込み CSS を含めると差は 2 行です。一方、配布するファイルの合計は gzip 後で **2,449 B 対 252,658 B** です。[ファイル別の内訳と 0.8.0 からの変化](implementations/typescript/) も参照してください。
 
-Both web examples contain 150 lines of TypeScript. Simpludify saves four lines in the UI and adds four in Board. The [web comparison](implementations/typescript/) shows why similar source lengths still produce very different downloads.
+Canvas uses 150 lines of TypeScript and Simpludify uses 147. Simpludify saves four lines in the UI and adds one in Board. The [web comparison](implementations/typescript/) shows why similar source lengths still produce very different downloads.
 
 ## 1手をどう扱うか / Following a move
 
