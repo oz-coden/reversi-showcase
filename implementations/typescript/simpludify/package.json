@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "@simpludify/grid": "0.2.0",
-    "@simpludify/web": "0.10.0"
+    "@simpludify/web": "0.11.1"
   }
 }

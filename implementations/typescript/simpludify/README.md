@@ -1,8 +1,8 @@
 # Reversi · TypeScript / Simpludify Web
 
-Simpludify Web 0.10.0 の [Box と Circle](src/cell-view.ts) でマスと石を描き、[GridView](src/board-view.ts) でマスの配置と選択を行います。盤面が静止している間の再描画を抑えるため、`renderMode: "on-demand"` を使います。
+Simpludify Web 0.11.1 の [Box と Circle](src/cell-view.ts) でマスと石を描き、[GridView](src/board-view.ts) でマスの配置と選択を行います。盤面が静止している間は `renderMode: "event-driven"` で更新を休止します。初期配置、着手、再戦のたびに表示を更新し、`requestRender()` で次の描画を予約します。
 
-This example uses Simpludify Web 0.10.0 with shape presets, grid picking and on-demand rendering.
+Simpludify Web 0.11.1 draws the board with shape presets and uses GridView for layout and picking. Event-driven mode lets the frame loop sleep between interactions. The board requests a frame after updating its cells, including on startup and when a new game starts from the result dialog.
 
 [Board](src/board.ts) は Grid 0.2.0 の `tryGet` で盤外を判別し、`some` で合法手が見つかるまで探索します。
 
