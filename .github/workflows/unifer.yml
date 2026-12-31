@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: oz-coden/Unifer
-          ref: b536eafcc680f14e948bd2c005e81859a8af85fd
+          ref: 044e17acc02da750b9667396a4d80ecd3ec28eaf
           path: .toolchain/unifer
           persist-credentials: false
       - uses: actions/setup-node@v6
