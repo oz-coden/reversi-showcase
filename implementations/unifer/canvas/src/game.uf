@@ -10,19 +10,23 @@ Game opening() {
 Game advance(Array<int> cells, int player) {
     auto next = opposite(player);
     auto theirs = legalMoves(cells, next);
-    return theirs.any(i => true) ? new Game(cells, next, theirs, 0) : passOrEnd(cells, player);
+    return theirs.isEmpty() ? passOrEnd(cells, player) : new Game(cells, next, theirs, 0);
 }
 
 Game passOrEnd(Array<int> cells, int player) {
     auto ours = legalMoves(cells, player);
-    return ours.any(i => true) ? new Game(cells, player, ours, opposite(player)) : new Game(cells, 0, ours, 0);
+    return ours.isEmpty() ? new Game(cells, 0, ours, 0) : new Game(cells, player, ours, opposite(player));
+}
+
+Game playLegal(Game game, int x, int y) {
+    auto flips = captures(game.cells, game.turn, x, y);
+    auto cells = place(game.cells, game.turn, square(x, y), flips);
+    return advance(cells, game.turn);
 }
 
 Game play(Game game, int x, int y) {
-    auto at = square(x, y);
-    return inside(x, y) && game.moves.any(i => i == at)
-        ? advance(place(game.cells, game.turn, at, captures(game.cells, game.turn, x, y)), game.turn)
-        : game;
+    auto legal = inside(x, y) && game.moves.contains(square(x, y));
+    return legal ? playLegal(game, x, y) : game;
 }
 
 String outcome(int black, int white) =

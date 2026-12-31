@@ -12,7 +12,7 @@ Follow the opening move c4 through BoardView, Game and Board in the [source map]
 | [Java Swing](implementations/java/swing/) | 148 | 159 | — | 307 | 8,223 | 267 |
 | [TypeScript · Canvas 2D](implementations/typescript/vanilla/) | 78 | 72 | 35 | 185 | 5,941 | 29 |
 | [TypeScript · Simpludify Web 0.11.1](implementations/typescript/simpludify/) | 79 | 74 | 35 | 188 | 6,236 | 29 |
-| [Unifer · TypeScript Canvas 2D](implementations/unifer/canvas/) | 62 | 183 | 56 | 301 | 11,920 | 51 |
+| [Unifer · TypeScript Canvas 2D](implementations/unifer/canvas/) | 62 | 183 | 56 | 301 | 11,919 | 51 |
 
 ¹ Cell + Board + Game　² CellView + BoardView + GameView + Main
 
@@ -20,7 +20,7 @@ TypeScript は Canvas 版が **150 行**、Simpludify 版が **153 行** です�
 
 Canvas uses 150 lines of TypeScript and Simpludify uses 153. The three additional lines are in the UI and Board. The [web comparison](implementations/typescript/) covers bundle sizes and how event-driven rendering affects an idle board.
 
-Unifer 版はルールを 62 行の Unifer で記述し、生成した TypeScript をブラウザ用にバンドルします。画面は座標表示、反転アニメーション、キーボード操作、履歴を使った「一手戻す」にも対応します。配布サイズは index.html が 1,920 B、main.js が 5,610 B、合計 **7,530 B** です（各ファイルを Node.js 24 の gzip レベル 9 で圧縮）。
+Unifer 版はルールを 62 行の Unifer で記述し、生成した TypeScript をブラウザ用にバンドルします。画面は座標表示、反転アニメーション、キーボード操作、履歴を使った「一手戻す」にも対応します。配布サイズは index.html が 1,920 B、main.js が 5,706 B、合計 **7,626 B** です（各ファイルを Node.js 24 の gzip レベル 9 で圧縮）。
 
 The Unifer example has 62 nonblank lines of rules. Its TypeScript UI adds coordinates, animated flips, keyboard controls and undo. The source counts exclude generated code. The compressed build includes the generated rules and runtime helpers.
 
