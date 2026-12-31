@@ -1,0 +1,37 @@
+import "board.uf";
+
+class Game(public Array<int> cells, public int turn, public Array<int> moves, public int passed) {}
+
+Game opening() {
+    auto cells = initialBoard();
+    return new Game(cells, 1, legalMoves(cells, 1), 0);
+}
+
+Game advance(Array<int> cells, int player) {
+    auto next = opposite(player);
+    auto theirs = legalMoves(cells, next);
+    return theirs.any(i => true) ? new Game(cells, next, theirs, 0) : passOrEnd(cells, player);
+}
+
+Game passOrEnd(Array<int> cells, int player) {
+    auto ours = legalMoves(cells, player);
+    return ours.any(i => true) ? new Game(cells, player, ours, opposite(player)) : new Game(cells, 0, ours, 0);
+}
+
+Game play(Game game, int x, int y) {
+    auto at = square(x, y);
+    return inside(x, y) && game.moves.any(i => i == at)
+        ? advance(place(game.cells, game.turn, at, captures(game.cells, game.turn, x, y)), game.turn)
+        : game;
+}
+
+String outcome(int black, int white) =
+    black == white ? "draw" : (black > white ? "black" : "white");
+
+(Array<int> cells, Array<int> moves, int turn, int passed, int black, int white, String winner) snapshot(Game game) {
+    auto black = game.cells.count(c => c == 1);
+    auto white = game.cells.count(c => c == -1);
+    return (game.cells, game.moves, game.turn, game.passed, black, white, game.turn == 0 ? outcome(black, white) : "");
+}
+
+void main() {}

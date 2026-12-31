@@ -1,0 +1,32 @@
+name: Unifer tests
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: implementations/unifer/canvas
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: oz-coden/Unifer
+          ref: b536eafcc680f14e948bd2c005e81859a8af85fd
+          path: .toolchain/unifer
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run generate -- ../../../.toolchain/unifer/unifer.py --check
+      - run: npm test
+      - run: npm run build

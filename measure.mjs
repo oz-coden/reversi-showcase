@@ -33,5 +33,7 @@ console.table({
   Java: measure("java/swing", role => "src/com/oz_coden/reversi_game_sample/" + role + ".java",
     ["test/GameTest.java", "test/SwingTest.java", "test/TestGames.java"]),
   Canvas: web("vanilla"),
-  Simpludify: web("simpludify")
+  Simpludify: web("simpludify"),
+  Unifer: measure("unifer/canvas", role => "src/" + kebab(role) +
+    (["Cell", "Board", "Game"].includes(role) ? ".uf" : ".ts"), ["test/game.mjs"], true)
 });

@@ -2,7 +2,7 @@
 
 [Canvas 2D](vanilla/) と [Simpludify](simpludify/) は同じ対局画面を使い、黄色い点をクリックまたはタップして着手します。どちらも単独でビルドし、`dist/` を静的サイトとして配信できます。
 
-Both examples use the same rules and layout. Click or tap a yellow dot to play. Each build runs independently on a static host. [Compare all four implementations](../../COMPARISON.md).
+Both examples use the same rules and layout. Click or tap a yellow dot to play. Each build runs independently on a static host. [Compare all five implementations](../../COMPARISON.md).
 
 ## バージョン別の比較 / Changes by version
 
