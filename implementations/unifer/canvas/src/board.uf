@@ -1,0 +1,34 @@
+import "cell.uf";
+
+Array<int> emptyLine() {
+    Array<int> result = [];
+    return result;
+}
+
+Array<int> axis() = [0, 1, 2, 3, 4, 5, 6, 7];
+Array<int> initialBoard() =
+    axis().flatMap(y => axis().map(x => openingCell(square(x, y))));
+
+; Keep the collected line only if it ends at a friendly disc.
+Array<int> ray(Array<int> cells, int player, int x, int y, int dx, int dy, Array<int> line) =
+    !inside(x, y) ? emptyLine() :
+    cells[square(x, y)] == player ? line :
+    cells[square(x, y)] == 0 ? emptyLine() :
+    ray(cells, player, x + dx, y + dy, dx, dy, [...line, square(x, y)]);
+
+Array<int> direction(Array<int> cells, int player, int x, int y, int d) {
+    auto dx = d % 3 - 1;
+    auto dy = d // 3 - 1;
+    return ray(cells, player, x + dx, y + dy, dx, dy, emptyLine());
+}
+
+Array<int> captures(Array<int> cells, int player, int x, int y) =
+    !inside(x, y) || cells[square(x, y)] != 0 ? emptyLine() :
+    [0, 1, 2, 3, 5, 6, 7, 8].flatMap(d => direction(cells, player, x, y, d));
+
+Array<int> legalMoves(Array<int> cells, int player) =
+    cells.mapIndexed((i, cell) => i)
+         .filter(i => captures(cells, player, i % 8, i // 8).any(k => true));
+
+Array<int> place(Array<int> cells, int player, int at, Array<int> flips) =
+    cells.mapIndexed((i, cell) => i == at || flips.any(k => k == i) ? player : cell);

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e6">
+<title>Reversi · Unifer</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#153b32;background:#f6f2e6;font:600 15px system-ui,sans-serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#fffdf6,transparent 75%)}
+main{width:min(92vw,max(320px,100svh - 238px),600px);padding:22px 0}
+header,section,footer,b,button,small{display:flex;align-items:center}
+header,section,footer{justify-content:space-between}
+h1{font:italic bold clamp(41px,6.4vh,62px)/1 Georgia,serif;letter-spacing:-.055em;margin:0}
+small{font-size:12px;letter-spacing:.17em;gap:8px}
+small svg{width:23px;height:23px}
+section{margin:18px 0 16px}
+b{gap:12px;min-width:100px;padding:6px 14px;border:1.5px solid #163b322b;border-radius:28px;font:bold 23px/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+b.active{border-color:#1b745d;background:#e4eee2}
+b:before{content:"";width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 24%,#46514e,#111918 67%);box-shadow:0 2px 3px #162c2445,inset 0 -2px 0 #0002}
+#white{flex-direction:row-reverse}
+#white:before{background:radial-gradient(circle at 34% 24%,white,#f4efd9 73%);border:1px solid #0001}
+#turn{font-weight:700;letter-spacing:.06em}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:3%;touch-action:manipulation;box-shadow:0 5px 0 #082c24,0 16px 28px -7px #163b3244}
+:focus-visible{outline:3px solid #c78a25;outline-offset:4px}
+footer{margin-top:23px;font-size:13px;gap:6px}
+footer span{margin-right:auto;display:flex;align-items:center;gap:8px}
+footer span:before{content:"";width:10px;height:10px;border-radius:50%;background:#ffcf5d;border:1px solid #be892d}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #153b3238;border-radius:24px;padding:9px 14px;gap:6px}
+button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:enabled:hover{background:#e3e9db}
+button:disabled{opacity:.48;cursor:default}
+dialog{background:#fffdf5;border:0;border-radius:20px;text-align:center;padding:30px 34px;color:inherit;box-shadow:0 20px 60px #0003}
+dialog::backdrop{background:#09282080}
+h2{margin:0;font-size:24px}
+form{display:flex;justify-content:center;gap:10px;margin-top:22px}
+button.primary,button.primary:hover{background:#155342;color:white;padding:10px 24px}
+[hidden]{display:none}
+@media(max-width:450px),(max-height:620px){b{min-width:82px;gap:9px;font-size:20px}footer{font-size:12px}button{padding:9px 11px}section{margin:14px 0}#turn{font-size:14px}}
+@media(max-width:350px){footer svg{display:none}}
+</style>
+<main>
+<header><h1>Reversi</h1><small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="7" fill="#163d32"/><circle cx="16" cy="12" r="7" fill="#fffaf0" stroke="#163d32" stroke-width="1.6"/></svg>UNIFER</small></header>
+<section aria-live="polite"><b id="black"></b><span id="turn"></span><b id="white"></b></section>
+<canvas width="1088" height="1088" tabindex="0" aria-label="リバーシ盤。矢印キーで合法手を選び、Enterで着手"></canvas>
+<footer>
+<span id="guide" aria-live="polite">黄色の点に置く</span>
+<button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v1"/></svg>一手戻す</button>
+<button id="reset" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>最初から</button>
+</footer>
+</main>
+<dialog aria-labelledby="notice"><h2 id="notice"></h2><p></p><form method="dialog">
+<button value="cancel">キャンセル</button><button class="primary" value="ok"></button>
+</form></dialog>
+<script type="module" src="./main.js"></script>
+</html>

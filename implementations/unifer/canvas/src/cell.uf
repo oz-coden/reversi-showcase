@@ -1,0 +1,7 @@
+; A square is a row-major index. Black = 1, White = -1, empty = 0.
+bool inside(int x, int y) = 0 <= x < 8 && 0 <= y < 8;
+int square(int x, int y) = 8 * y + x;
+int opposite(int player) = -player;
+
+int openingCell(int i) =
+    i == 28 || i == 35 ? 1 : (i == 27 || i == 36 ? -1 : 0);
